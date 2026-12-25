@@ -107,7 +107,7 @@ toolchain_selector = { path = "../../../toolchain_selector" }
 which_key = { path = "../../../which_key" }
 shellexpand = "3.1"
 url = "2.2"
-util = { path = "../../../util" }
+util = { path = "../../../util", features = ["debug-embed"] }
 watch = { path = "../../../watch" }
 web_search = { path = "../../../web_search" }
 workspace = { path = "../../../workspace" }

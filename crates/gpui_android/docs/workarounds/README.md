@@ -136,7 +136,7 @@ seccomp trap path translator that runs a stock Ubuntu userland.
 | [cfg(target_os = "android") gates in upstream files](android-cfg-gates.md) | Active | Touch hit zones, drag claims, the quit path and the Android settings sections, each gated so iOS, web and desktop builds keep upstream's behavior |
 | [Load bundled themes via LoadThemes::All](load-themes-all.md) | Active | Default lazy-load left the theme picker empty on Android |
 | [Load default Linux keymap on boot](load-default-linux-keymap.md) | Active | Android KeyEvents look closer to Linux than macOS — pick the right keymap |
-| [Build for Armv8.2 CPUs](reference-cpu-build.md) | Active | The default target is Armv8.0, whose atomics are retry loops; Armv8.2 with RCpc has single-instruction ones. Armv9's further instructions measured no faster on the reference hardware, so release builds stopped requiring them in 0.15.0 |
+| [Build for Armv8.2 CPUs](reference-cpu-build.md) | Superseded in this fork | Armv8.2 with RCpc has single-instruction atomics where the default Armv8.0 target has retry loops, but that build crashed at launch on Cortex-A53 and A73 CPUs, so builds target Armv8.0 again |
 | [Loader in `nativeLibraryDir` via extractNativeLibs](extract-native-libs-loader.md) | Active | The engine loader is exec'd by path from the APK's lib dir; AGP 8 keeps libs un-extracted by default |
 
 ## Adding a new workaround

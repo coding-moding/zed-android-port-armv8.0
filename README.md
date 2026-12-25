@@ -1,3 +1,6 @@
+This forks has build changes that allows it to run on devices with older ARMv8.0 processors.
+Tested on a Galaxy Tab S6 Lite (2020) running LineageOS (Exynos 9611 / Mali-G72, Android 16, Linux 4.14).
+
 <p align="center">
   <img src="crates/gpui_android/examples/zed_android/docs/screenshots/zdroid-logo.png" width="120" alt="Zdroid logo" />
 </p>

@@ -62,6 +62,7 @@ Confirm signing — should match the persistent zdroid-release keystore fingerpr
 APKSIGNER=$(find /opt/homebrew/share/android-commandlinetools/build-tools -name apksigner | sort -V | tail -1)
 "$APKSIGNER" verify --print-certs app/build/outputs/apk/release/app-release.apk | grep -i sha-256
 # expect: 25:68:A2:A3:81:2D:8B:C3:A4:E8:E7:56:68:5C:5C:F7:25:40:EA:A2:94:37:F4:C1:25:8A:0C:81:73:BF:AB:4E
+# for this ARMv8.0 fork: C9:72:C0:4E:06:DE:FB:46:B7:B2:7F:CF:74:01:E6:7B:9A:33:54:6B:D6:BB:BD:20:D0:C3:AE:F2:F3:27:FC:CB
 ```
 
 A different cert means users would have to uninstall/reinstall to upgrade — never let that happen. If the keystore is missing, restore it from your backup before continuing.

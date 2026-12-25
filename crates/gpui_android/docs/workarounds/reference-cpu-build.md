@@ -1,11 +1,37 @@
 # Build for Armv8.2 CPUs
 
-**Status:** Active
-**Phase / Commit:** Zdroid 0.8.5 (built for the reference tablet's Armv9 cores), 0.15.0 (Armv8.2)
+**Status:** Superseded: the build targets the baseline Armv8.0 in this fork
+**Phase / Commit:** Zdroid 0.8.5 (built for the reference tablet's Armv9 cores), 0.15.0 (Armv8.2), this fork: back to Armv8.0
 **Files:** `crates/gpui_android/examples/zed_android/.cargo/config.toml`
 
 The file keeps its name from 0.8.5, when the build targeted the reference
 hardware's CPU, because release notes since then link to it.
+
+## Back to Armv8.0
+
+In this fork the config sets no CPU flags: rustc builds for the
+target's baseline Armv8.0 and `cc` passes clang none, so atomics are
+load-exclusive / store-exclusive retry loops again, without
+`+outline-atomics`. The Armv8.2 build crashed at launch on a Galaxy Tab S6
+Lite (SM-P610, Exynos 9611: Cortex-A73 and A53 cores, Android 16, Linux
+4.14): SIGILL on a `casl` in
+`core::sync::atomic::atomic_compare_exchange::<u64>`, run by a static
+constructor while `libzed_android.so` loaded. Its kernel reports Armv8.0
+only:
+
+```
+fp asimd evtstrm aes pmull sha1 sha2 crc32 cpuid
+```
+
+An Armv8.0 build of the same code launched there, opened a project and
+rendered on the Mali-G72. The cost on the reference tablet hasn't been
+measured; the measurements below compare the Armv9 and Armv8.2 builds.
+
+Cargo joins `rustflags` arrays from every config source, so a build that
+needs other CPU flags can't add a second config on top of this one: set
+`RUSTFLAGS`, which replaces them, and repeat the size flags in it.
+
+The rest of this file describes the Armv8.2 build.
 
 ## Problem
 
